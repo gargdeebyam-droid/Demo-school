@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo School Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, trustworthy small-town school — proud parents, clear information.
+   IDEA: the school's own notice board & prospectus: navy uniform blue with marigold orange.
+   PICTURE: illustrated campus scenes (building, students, stage, flag, labs) in place of photos.
+   COLOUR and TYPE: navy #14386b dominant, white/pale blue ground, orange #f39c12 accent; Poppins + Inter.
+   LAYOUT: sticky header, four routed pages (#home #about #gallery #contact), shared footer. */
+:root{--navy:#14386b;--navy2:#0d2649;--or:#f39c12;--or2:#d98500;--bg:#f3f6fb;--ink:#17213a;--mut:#5a6479;--line:#e2e8f1;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Poppins,Inter,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}svg{display:block}
+.ic{display:inline-block;vertical-align:middle;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.demo{background:var(--or);color:#2b1a00;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(13,38,73,.5)}
+.hd{display:flex;align-items:center;gap:12px;min-height:74px;position:relative}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo{width:52px;height:52px;border-radius:50%;border:2px dashed var(--navy);display:grid;place-items:center;text-align:center;font:700 10px/1.1 Poppins,sans-serif;color:var(--navy);background:#eef3fb;flex:none}
+.logo.lt{border-color:#fff;color:#fff;background:transparent}
+.bn b{display:block;font:700 20px/1.1 Poppins,sans-serif;color:var(--navy)}
+.bn small{color:var(--mut);font-size:13px}
+nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{display:block;padding:12px 12px;text-decoration:none;font-weight:500;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--navy)}
+nav a.on{color:var(--navy);border-color:var(--or);font-weight:600}
+nav li.ap{margin-left:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:9px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn.or{background:var(--or);color:#24160a}.btn.or:hover{background:#ffab1f}
+.btn.nv{background:var(--navy);color:#fff}.btn.nv:hover{background:#1c4a8c}
+.btn.gh{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.75)}
+.btn.ln{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+nav .btn{padding:10px 18px;border:0;color:#24160a}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);place-items:center;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media(max-width:920px){.menu{display:grid}nav{position:absolute;left:calc(-1*max(4vw,16px));right:calc(-1*max(4vw,16px));top:100%;background:#fff;border-top:1px solid var(--line);display:none;padding:8px max(4vw,16px) 16px;box-shadow:0 18px 30px -20px rgba(13,38,73,.5)}nav.open{display:block}nav ul{flex-direction:column;align-items:stretch}nav a{border-bottom:0;border-left:3px solid transparent}nav li.ap{margin:8px 0 0}nav .btn{width:100%}.bn small{display:none}}
+.band{padding:clamp(48px,6vw,84px) 0}
+.alt{background:var(--bg)}
+.ttl{text-align:center;margin-bottom:36px}
+.ttl h2,.h2{font-size:clamp(24px,3vw,34px);color:var(--navy);text-transform:uppercase}
+.ttl p{color:var(--mut);margin:8px auto 0;max-width:62ch}
+.ttl .sub{color:var(--or2);font:600 17px Poppins,sans-serif;margin-top:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px -22px rgba(13,38,73,.45)}
+.ph{position:relative;overflow:hidden;background:#dbe5f1}
+.ph>svg{position:absolute;inset:0;width:100%;height:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.g4{grid-template-columns:minmax(0,1fr)}}
+/* hero */
+.hero{position:relative;color:#fff;min-height:clamp(460px,64vh,620px);display:flex;align-items:center;overflow:hidden;padding:48px 0 80px}
+.hero>.ph{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,38,73,.95) 0%,rgba(13,38,73,.78) 36%,rgba(13,38,73,0) 68%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.kick{color:#ffd28a;font-weight:600;margin-bottom:12px}
+.hero h1{font-size:clamp(34px,5.2vw,58px);max-width:13ch;text-transform:uppercase}
+.hero .lead{max-width:42ch;opacity:.93;margin:18px 0 28px;font-size:17px}
+@media(max-width:720px){.hero::after{background:linear-gradient(180deg,rgba(13,38,73,.45) 0%,rgba(13,38,73,.92) 60%)}.hero{align-items:flex-end}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-46px;position:relative;z-index:2}
+.stat{padding:18px 12px;text-align:center}.stat b{display:block;font:700 clamp(24px,3vw,32px) Poppins,sans-serif;color:var(--navy)}.stat span{color:var(--mut);font-size:14px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* toppers */
+.feat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);overflow:hidden;border-radius:18px;background:linear-gradient(120deg,#1b4d91,#0d2649);color:#fff;max-width:900px;margin:0 auto 22px}
+.feat .ph{aspect-ratio:1}
+.feat .tx{padding:clamp(22px,4vw,40px)}
+.feat small{color:var(--or);font-weight:700;font-size:15px}
+.feat h3{font-size:clamp(26px,3.6vw,40px);margin:8px 0 6px}
+.feat p{opacity:.85}
+.pct{display:inline-block;margin-top:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;font-weight:600}
+.tops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:900px;margin:0 auto}
+.top{overflow:hidden;text-align:center}.top .ph{aspect-ratio:1}.top .nm{padding:10px 6px 12px}.top b{display:block;font-size:14px;line-height:1.3}.top span{color:var(--or2);font-weight:700;font-size:15px}
+@media(max-width:720px){.feat{grid-template-columns:minmax(0,1fr)}.feat .ph{aspect-ratio:16/10}.tops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.tops{gap:10px}.top b{font-size:13px}}
+.note{color:var(--mut);font-size:13px;text-align:center;margin-top:16px}
+/* about snippet + features */
+.pic{border-radius:16px;aspect-ratio:16/10;box-shadow:0 18px 40px -26px rgba(13,38,73,.6)}
+.feat3{padding:18px}.feat3 .ib{width:42px;height:42px;border-radius:12px;background:#fff4e0;color:var(--or2);display:grid;place-items:center;margin-bottom:10px}
+.feat3 h4{font-size:16px;color:var(--navy);margin-bottom:4px}.feat3 p{font-size:14px;color:var(--mut)}
+.txt h3{font-size:clamp(22px,2.6vw,28px);color:var(--navy);margin-bottom:10px}.txt>p{color:var(--mut);margin-bottom:12px}
+.lnk{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-weight:600;text-decoration:none;min-height:44px}
+/* achievements */
+.ach{padding:24px 18px;text-align:center}.ach .ib{width:56px;height:56px;border-radius:50%;background:#fff4e0;color:var(--or2);display:grid;place-items:center;margin:0 auto 12px}
+.ach b{display:block;font:600 16px/1.35 Poppins,sans-serif;color:var(--navy)}.ach span{font-size:14px;color:var(--mut)}
+/* news */
+.news{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.nw{overflow:hidden;display:flex;flex-direction:column}
+.nw .ph{aspect-ratio:16/9}.nw .bd{padding:16px 18px 18px}
+.nw.sm{flex-direction:row}.nw.sm .ph{aspect-ratio:auto;width:40%;min-height:130px;flex:none}
+.tag{display:inline-block;background:var(--or);color:#2b1a00;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.nw h4{font-size:17px;color:var(--navy);margin-bottom:6px}.nw p{font-size:14px;color:var(--mut)}
+.col{display:grid;gap:18px}
+@media(max-width:820px){.news{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.nw.sm{flex-direction:column}.nw.sm .ph{width:100%;aspect-ratio:16/9}}
+/* admissions banner */
+.adm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);overflow:hidden;border-radius:18px;background:linear-gradient(110deg,#0d2649 30%,#1b4d91);color:#fff}
+.adm .tx{padding:clamp(24px,4vw,44px)}.adm h3{font-size:clamp(22px,3vw,30px);margin-bottom:8px}.adm p{opacity:.85;margin-bottom:20px}
+.adm .ph{min-height:220px}.adm .tel{display:inline-flex;gap:8px;align-items:center;font-weight:600;white-space:nowrap}
+@media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}}
+/* map */
+.map{position:relative;border-radius:16px;overflow:hidden;min-height:320px;border:1px solid var(--line)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.mapc{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);max-width:min(280px,calc(100% - 28px));font-size:14px}
+.mapc b{display:block;color:var(--navy)}.mapc a{color:#1a63c6;font-weight:600;text-decoration:none}
+.inf{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px;color:var(--mut);font-size:15px}.inf span{display:inline-flex;gap:8px;align-items:center}
+/* page header */
+.pgh{background:var(--bg);padding:clamp(32px,5vw,56px) 0 clamp(24px,3vw,36px);border-bottom:1px solid var(--line)}
+.pgh h1{font-size:clamp(30px,4vw,44px);color:var(--navy);text-transform:uppercase}
+.crumb{color:var(--mut);font-size:14px;margin-top:8px}.crumb a{text-decoration:none}.crumb b{color:var(--or2);font-weight:600}
+.pgh.c{text-align:center}.pgh.c p.s{color:var(--mut);max-width:60ch;margin:10px auto 0}
+.pgh.dk{background:linear-gradient(120deg,#0d2649,#1b4d91);color:#fff;border:0;text-align:center}.pgh.dk h1{color:#fff}.pgh.dk .crumb,.pgh.dk p.s{color:#d3def0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.wide{aspect-ratio:21/8;border-radius:18px;box-shadow:0 18px 40px -26px rgba(13,38,73,.6)}
+@media(max-width:600px){.wide{aspect-ratio:16/10}}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff8ec;border:1px solid #f6dfb5;border-radius:14px;margin-top:18px}
+.strip div{padding:14px 8px;text-align:center}.strip div+div{border-left:1px solid #f1d7a8}
+.strip b{display:block;font:700 22px Poppins,sans-serif;color:var(--navy)}.strip span{font-size:13px;color:var(--mut)}
+@media(max-width:520px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid #f1d7a8}}
+.vm{padding:22px}.vm h4{display:flex;gap:10px;align-items:center;color:var(--navy);font-size:17px;margin-bottom:8px}.vm p{color:var(--mut)}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}.vals>b{color:var(--navy);margin-right:6px}
+.pr{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start}
+.pr .ph{aspect-ratio:1;border-radius:14px}
+.qt{padding:24px 26px;position:relative}.qt p{font-size:17px;color:#2b3550}.qt .who{margin-top:14px}.qt .who b{display:block;color:var(--navy)}.qt .who span{color:var(--mut);font-size:14px}
+.qt .q{color:#f6c46d;margin-bottom:6px}
+@media(max-width:640px){.pr{grid-template-columns:minmax(0,1fr)}.pr .ph{max-width:180px}}
+.fac{overflow:hidden}.fac .ph{aspect-ratio:4/3}.fac b{display:block;padding:14px 16px;color:var(--navy);font-size:15px;line-height:1.35}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.facts div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){border-right:1px solid var(--line)}
+.facts dt{background:var(--bg);padding:12px 14px;font-weight:600;font-size:14px}.facts dd{margin:0;padding:12px 14px;font-size:14px;color:#2b3550}
+@media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}.facts div:nth-child(odd){border-right:0}}
+/* gallery */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filt button{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.filt button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#2b1a00;font-weight:600}
+.fa{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:21/9;cursor:pointer;margin-bottom:12px;display:block;width:100%;border:0;padding:0}
+.fa .lab{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:12px;padding:12px 16px;text-align:left;max-width:calc(100% - 32px);box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.fa .lab b{display:block;color:var(--navy);font:600 16px Poppins,sans-serif}.fa .lab span{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.fa{aspect-ratio:4/3}}
+.gh3{font-size:19px;color:var(--navy);margin:30px 0 14px}
+.gi{overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:block;width:100%}
+.gi .ph{aspect-ratio:16/10}.gi .cnt{position:absolute;right:8px;bottom:8px;background:rgba(13,38,73,.8);color:#fff;font-size:12px;border-radius:999px;padding:3px 9px;display:inline-flex;gap:5px;align-items:center}
+.gi .bd{padding:12px 14px 14px}.gi b{display:block;font-size:15px;line-height:1.35;margin-bottom:6px}
+.gi .mt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}.gi .mt i{font-style:normal;background:#fff4e0;color:#9a5c00;border-radius:999px;padding:1px 9px}
+.gi:hover .ph svg{transform:scale(1.04)}.gi .ph svg{transition:transform .4s}
+.gbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:28px;padding:16px 18px}
+.share{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:16px;padding:16px 18px}
+.share p{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--navy)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(6,16,32,.86);display:grid;place-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lbin{width:min(960px,100%);background:#fff;border-radius:16px;overflow:hidden;position:relative}
+.lbin .ph{aspect-ratio:16/10}
+.lbcap{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.lbcap b{color:var(--navy)}.lbcap span{color:var(--mut);font-size:14px}
+.lbb{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.lbx{right:10px;top:10px}.lbp{left:10px;top:calc(50% - 50px)}.lbn{right:10px;top:calc(50% - 50px)}
+/* contact */
+.frm{padding:clamp(20px,3vw,30px)}.frm h3{font-size:19px;color:var(--navy);text-transform:uppercase;margin-bottom:6px}.frm>p{color:var(--mut);font-size:14px;margin-bottom:12px}
+.frm label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.frm input,.frm select,.frm textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid #cfd8e5;border-radius:9px;background:#fff;color:var(--ink);min-height:46px}
+.frm textarea{min-height:100px;resize:vertical}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(20,56,107,.15)}
+.frm .btn{width:100%;margin-top:18px}
+.ok{margin-top:14px;background:#e9f7ef;border:1px solid #b9e3c8;color:#1d6b3d;border-radius:10px;padding:12px 14px;font-size:14px}
+.soc{padding:22px 18px;text-align:center;border-top:4px solid var(--c);display:flex;flex-direction:column;align-items:center}
+.soc .ib{width:56px;height:56px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;margin-bottom:12px}
+.soc h4{color:var(--navy);font-size:17px}.soc p{font-size:14px;color:var(--mut);margin:6px 0 10px}.soc small{display:block;font-size:13px;margin-bottom:14px}
+.soc .btn{width:100%;margin-top:auto;background:var(--c);color:#fff}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:clamp(20px,3vw,30px);align-items:center}
+.visit h3{font-size:19px;color:var(--navy);text-transform:uppercase;margin-bottom:16px}
+.vi{display:flex;gap:12px;margin-bottom:16px}.vi .ic{color:var(--or2);margin-top:3px}.vi b{display:block}.vi span{color:var(--mut)}
+.visit .map{min-height:260px}
+@media(max-width:820px){.visit{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+footer{background:var(--navy2);color:#cfd9ea;padding:48px 0 0;margin-top:0}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h4{color:#fff;font-size:16px;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}footer ul a{text-decoration:none;display:inline-block;padding:4px 0}footer ul a:hover{color:#fff}
+.fb{display:flex;gap:12px;align-items:center;margin-bottom:14px}.fb b{color:#fff;font:700 18px Poppins,sans-serif}
+.fl{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:14px}
+.sic{display:flex;gap:10px;flex-wrap:wrap}.sic a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}.sic a:hover{background:var(--or);color:#2b1a00}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding:16px 0;text-align:center;font-size:13px}
+@media(max-width:820px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ft{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy2);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.page:not([hidden]) .hero .wrap>*{animation:up .7s both}.hero .wrap>*:nth-child(2){animation-delay:.08s}.hero .wrap>*:nth-child(3){animation-delay:.16s}.hero .wrap>*:nth-child(4){animation-delay:.24s}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec7ec"/><stop offset="1" stop-color="#e8f5fb"/></linearGradient>
+<linearGradient id="gLawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dbb5c"/><stop offset="1" stop-color="#4c9339"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3e2f5"/><stop offset="1" stop-color="#4a7fb0"/></linearGradient>
+<linearGradient id="gStage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1452"/><stop offset="1" stop-color="#160722"/></linearGradient>
+<linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+<linearGradient id="gWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3263a"/><stop offset="1" stop-color="#4a0d1a"/></linearGradient>
+<linearGradient id="gAv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eed5"/><stop offset="1" stop-color="#a7cf9f"/></linearGradient>
+</defs></svg>
+
+<div class="demo">Demo preview — all names, figures and pictures are sample placeholders</div>
+<header><div class="wrap hd">
+  <a class="brand" href="#home"><span class="logo">DEMO<br>LOGO</span><span class="bn"><b>DEMO SCHOOL</b><small>English Medium · Bargarh, Odisha</small></span></a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><i data-i="menu"></i></button>
+  <nav id="nav"><ul>
+    <li><a href="#home" data-nav="home">Home</a></li>
+    <li><a href="#about" data-nav="about">About Us</a></li>
+    <li><a href="#gallery" data-nav="gallery">Gallery</a></li>
+    <li><a href="#contact" data-nav="contact">Contact</a></li>
+    <li class="ap"><a class="btn or" href="#contact" data-to="admission">Apply Now</a></li>
+  </ul></nav>
+</div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" id="pg-home">
+  <div class="hero"><div class="ph" data-s="hero"></div><div class="wrap">
+    <p class="kick">Welcome to Demo School, Bargarh</p>
+    <h1>Empowering minds, shaping futures</h1>
+    <p class="lead">An English-medium, co-educational school nurturing curious, confident and caring learners from Nursery to Class X.</p>
+    <div class="row"><a class="btn or" href="#contact" data-to="admission">Admissions 2026–27 <i data-i="arrow"></i></a><a class="btn gh" href="#about">Explore our school</a></div>
+  </div></div>
+  <div class="wrap"><div class="stats">
+    <div class="card stat"><b>2005</b><span>Established</span></div>
+    <div class="card stat"><b>1500+</b><span>Students</span></div>
+    <div class="card stat"><b>100%</b><span>Board pass rate</span></div>
+    <div class="card stat"><b>50+</b><span>Dedicated educators</span></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="ttl"><h2>Our shining stars</h2><p class="sub">2026 Class X board examination toppers</p></div>
+    <div class="feat"><div class="ph" data-av="top"></div><div class="tx">
+      <small>School topper 2026</small><h3 id="ftName"></h3><p>Class X · Science stream aspirant</p><span class="pct" id="ftPct"></span>
+    </div></div>
+    <div class="tops" id="tops"></div>
+    <p class="note">Sample names and scores for the demo — to be replaced with the school's real results.</p>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <div class="ttl"><h2>About our school</h2></div>
+    <div class="two">
+      <div class="ph pic" data-s="bld"></div>
+      <div class="txt">
+        <h3>Our vision &amp; mission</h3>
+        <p>Nurturing excellence, integrity and individual curiosity since our founding in Bargarh — with caring teachers, a safe campus and a balance of academics, arts and sport.</p>
+        <div class="g3">
+          <div class="card feat3"><div class="ib"><i data-i="cap"></i></div><h4>Academic excellence</h4><p>Strong concepts, regular assessments and board-ready preparation.</p></div>
+          <div class="card feat3"><div class="ib"><i data-i="heart"></i></div><h4>Holistic development</h4><p>Music, dance, sports, clubs and value education every week.</p></div>
+          <div class="card feat3"><div class="ib"><i data-i="bld"></i></div><h4>Modern infrastructure</h4><p>Smart classrooms, science &amp; computer labs, library and playground.</p></div>
+        </div>
+        <a class="lnk" href="#about">Read more about us <i data-i="arrow"></i></a>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="ttl"><h2>Our proud achievements</h2></div>
+    <div class="g4">
+      <div class="card ach"><div class="ib"><i data-i="medal" data-z="26"></i></div><b>1st Prize, State Science Exhibition</b><span>Junior innovation category</span></div>
+      <div class="card ach"><div class="ib"><i data-i="trophy" data-z="26"></i></div><b>District Sports Championship</b><span>Overall champions 2025–26</span></div>
+      <div class="card ach"><div class="ib"><i data-i="target" data-z="26"></i></div><b>100% Class X board results</b><span>Five years in a row</span></div>
+      <div class="card ach"><div class="ib"><i data-i="star" data-z="26"></i></div><b>National scholarship winners</b><span>12 students qualified</span></div>
+    </div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <div class="ttl"><h2>Latest news &amp; updates</h2></div>
+    <div class="news">
+      <article class="card nw"><div class="ph" data-s="sports"></div><div class="bd"><span class="tag">18 Nov 2026</span><h4>Annual Sports Meet 2026 highlights</h4><p>Three days of races, relays and team events — with a record 600 students taking part and four new school records.</p></div></article>
+      <div class="col">
+        <article class="card nw sm"><div class="ph" data-s="science"></div><div class="bd"><span class="tag">02 Nov 2026</span><h4>Science &amp; Art Exhibition 2026</h4><p>Working models, paintings and crafts by Classes V–X.</p></div></article>
+        <article class="card nw sm"><div class="ph" data-s="group"></div><div class="bd"><span class="tag">20 Oct 2026</span><h4>Inter-school debate champions</h4><p>Our senior team wins the district trophy.</p></div></article>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="ttl"><h2>Admissions open for 2026–27</h2></div>
+    <div class="adm"><div class="tx">
+      <h3>Join Demo School, Bargarh — Nursery to Class X</h3>
+      <p>Apply online today · Limited seats available in every class.</p>
+      <div class="row"><a class="btn or" href="#contact" data-to="admission">Apply now</a><button class="btn gh" data-demo="The prospectus PDF will be added here.">Download prospectus</button><span class="tel"><i data-i="phone" data-z="18"></i> +91 98765 43210</span></div>
+    </div><div class="ph" data-s="classroom"></div></div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <div class="ttl"><h2>Our location</h2></div>
+    <div class="map" data-map></div>
+  </div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="pg-about" hidden>
+  <div class="pgh"><div class="wrap"><h1>About our school</h1><p class="crumb"><a href="#home">Home</a> / <b>About Us</b></p></div></div>
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <div class="ph wide" data-s="bld"></div>
+    <div class="chips"><span class="chip">Est. 2005</span><span class="chip">Co-educational</span><span class="chip">English medium</span><span class="chip">Nursery to Class X</span></div>
+  </div></div>
+
+  <div class="band"><div class="wrap two">
+    <div class="txt">
+      <h2 class="h2" style="margin-bottom:14px">Founding &amp; history</h2>
+      <p>Established in <b>2005</b> in Bargarh, Odisha, Demo School was founded with a simple mission: to give children of Bargarh and the surrounding villages a high-quality, value-based English-medium education close to home.</p>
+      <p>From humble beginnings with a handful of students, the school has grown over two decades into an institution known for academic integrity, discipline and all-round development.</p>
+      <div class="strip"><div><b>2005</b><span>Year founded</span></div><div><b>1500+</b><span>Students</span></div><div><b>50+</b><span>Qualified educators</span></div><div><b>20+</b><span>Years of legacy</span></div></div>
+    </div>
+    <div class="ph pic" data-s="group"></div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2 class="h2" style="margin-bottom:22px">Our vision &amp; mission</h2>
+    <div class="two" style="align-items:stretch">
+      <div class="card vm"><h4><i data-i="eye"></i>Our vision</h4><p>To empower every student with knowledge, character and life skills to become responsible global citizens and lifelong learners.</p></div>
+      <div class="card vm"><h4><i data-i="flag"></i>Our mission</h4><p>To provide a nurturing, disciplined environment with modern facilities, experienced teachers and a rich programme of academic and co-curricular activities.</p></div>
+    </div>
+    <div class="vals"><b>Core values</b><span class="chip"><i data-i="book" data-z="16"></i>Academic rigour</span><span class="chip"><i data-i="shield" data-z="16"></i>Moral integrity</span><span class="chip"><i data-i="check" data-z="16"></i>Discipline</span><span class="chip"><i data-i="users" data-z="16"></i>Inclusivity</span></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2 class="h2" style="margin-bottom:22px">Message from the principal</h2>
+    <div class="pr"><div class="ph" data-av="pr"></div>
+      <div class="card qt"><div class="q"><i data-i="quote" data-z="28"></i></div><p>At Demo School we believe education reaches far beyond the classroom. Our teachers make sure every child receives personal attention, moral grounding and the confidence to do well in a changing world. We warmly welcome you to be part of our growing family.</p><div class="who"><b>Principal's Name</b><span>Headmaster / Principal</span></div></div>
+    </div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2 class="h2" style="margin-bottom:8px">Campus &amp; facilities</h2>
+    <p style="color:var(--mut);margin-bottom:22px">Our Bargarh campus is equipped with student-centred spaces that support both academic and personal growth.</p>
+    <div class="g4">
+      <div class="card fac"><div class="ph" data-s="classroom"></div><b>Well-ventilated classrooms &amp; digital learning</b></div>
+      <div class="card fac"><div class="ph" data-s="lab"></div><b>Modern science &amp; computer labs</b></div>
+      <div class="card fac"><div class="ph" data-s="library"></div><b>School library with 2,000+ books</b></div>
+      <div class="card fac"><div class="ph" data-s="ground"></div><b>Sports ground &amp; co-curricular areas</b></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2 class="h2" style="margin-bottom:22px">Quick facts</h2>
+    <dl class="facts" style="margin:0">
+      <div><dt>Affiliation &amp; category</dt><dd>Private, co-educational</dd></div>
+      <div><dt>Classes</dt><dd>Nursery to Class X</dd></div>
+      <div><dt>Medium of instruction</dt><dd>English (with Hindi &amp; Odia)</dd></div>
+      <div><dt>Student–teacher ratio</dt><dd>About 25 : 1</dd></div>
+      <div><dt>Facilities</dt><dd>Library, labs, playground, transport</dd></div>
+      <div><dt>School timings</dt><dd>8:00 AM – 1:30 PM, Mon–Sat</dd></div>
+    </dl>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2 class="h2" style="margin-bottom:8px">How to find us</h2>
+    <p style="color:var(--mut);margin-bottom:18px">Demo School, School Road, Bargarh, Odisha – 768028</p>
+    <div class="map" data-map></div>
+    <div class="inf"><span><i data-i="phone" data-z="18"></i>+91 98765 43210</span><span><i data-i="mail" data-z="18"></i>info@demoschool.in</span></div>
+  </div></div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="page" id="pg-gallery" hidden>
+  <div class="pgh c"><div class="wrap"><h1>School gallery &amp; memories</h1><p class="s">A visual journey through celebrations, cultural events, sports and festivals at Demo School, Bargarh.</p><p class="crumb"><a href="#home">Home</a> / <b>Gallery</b></p></div></div>
+  <div class="band"><div class="wrap">
+    <h3 class="gh3" style="margin-top:0">Event category filter</h3>
+    <div class="filt" id="filt"></div>
+    <div id="featWrap"><h3 class="gh3">Featured album: Annual Day Function 2025–26</h3>
+      <button class="fa" id="featAlbum" aria-label="Open featured album photo"><div class="ph" data-s="stage" style="position:absolute;inset:0"></div><span class="lab"><b>Annual Function</b><span>Cultural performances, awards and guest speeches · Feb 2026 · 45 photos</span></span></button>
+    </div>
+    <div id="gal"></div>
+    <div class="card gbar"><span id="gcount" style="color:var(--mut)"></span><div class="row"><button class="btn ln" data-demo="Photo-copy requests will go to the school office.">Request photo copy</button><button class="btn nv" data-demo="A video gallery can be added in the full website.">View video gallery</button></div></div>
+    <div class="card share"><p><i data-i="mail"></i>Are you an alumnus or parent with school photos? Share your memories with us!</p><a class="btn or" href="#contact"><i data-i="up" data-z="18"></i>Submit photos</a></div>
+  </div></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="pg-contact" hidden>
+  <div class="pgh dk"><div class="wrap"><h1>Contact us</h1><p class="s">We would love to hear from you. Reach out to Demo School, Bargarh for enquiries, admissions and feedback.</p><p class="crumb"><a href="#home">Home</a> / <b style="color:var(--or)">Contact Us</b></p></div></div>
+  <div class="band"><div class="wrap">
+    <div class="ttl"><h2>Send us a message &amp; enquiry</h2></div>
+    <div class="two" style="align-items:start">
+      <form class="card frm" id="msgForm" novalidate>
+        <h3>Send a message</h3>
+        <label for="m1">Full name</label><input id="m1" name="name" required placeholder="e.g. Rajesh Kumar" autocomplete="name">
+        <label for="m2">Email address</label><input id="m2" type="email" required placeholder="e.g. rajesh@example.com" autocomplete="email">
+        <label for="m3">Mobile number</label><input id="m3" type="tel" required placeholder="e.g. +91 98765 43210" autocomplete="tel">
+        <label for="m4">Subject</label><select id="m4"><option>General enquiry</option><option>Feedback</option><option>Grievance</option><option>Transport</option><option>Other</option></select>
+        <label for="m5">Your message</label><textarea id="m5" required placeholder="Write your message here…"></textarea>
+        <button class="btn nv" type="submit">Send message <i data-i="arrow" data-z="18"></i></button>
+        <div class="ok" hidden></div>
+      </form>
+      <form class="card frm" id="admission" novalidate>
+        <h3>Admission &amp; general enquiries</h3>
+        <p>Interested in enrolling your child? Fill out this quick enquiry form and our office will call you back.</p>
+        <label for="a1">Student name</label><input id="a1" name="name" required placeholder="Child's full name">
+        <label for="a2">Seeking admission for</label><select id="a2" required><option value="">Select class: Nursery to Class X</option><option>Nursery</option><option>LKG</option><option>UKG</option><option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option><option>Class VI</option><option>Class VII</option><option>Class VIII</option><option>Class IX</option><option>Class X</option></select>
+        <label for="a3">Parent / guardian name</label><input id="a3" required placeholder="Parent / guardian name">
+        <label for="a4">Contact phone</label><input id="a4" type="tel" required placeholder="Contact phone">
+        <label for="a5">Message / enquiry details</label><textarea id="a5" placeholder="Message / enquiry details…"></textarea>
+        <button class="btn or" type="submit">Submit enquiry</button>
+        <div class="ok" hidden></div>
+      </form>
+    </div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <div class="ttl"><h2>Get in touch</h2><p>Connect with us directly or follow our school community on social media.</p></div>
+    <div class="g4">
+      <div class="card soc" style="--c:#f39c12"><div class="ib"><i data-i="phone" data-z="26"></i></div><h4>Call us directly</h4><p>Talk to our help desk &amp; administrative office.</p><small>+91 98765 43210<br>+91 6646 000000</small><a class="btn" href="tel:+919876543210" style="color:#24160a">Call now</a></div>
+      <div class="card soc" style="--c:#c13584"><div class="ib"><i data-i="cam" data-z="26"></i></div><h4>Follow on Instagram</h4><p>Latest updates, student life and campus stories.</p><small>@demoschool_bargarh</small><button class="btn" data-demo="This button will open the school's Instagram page.">Visit Instagram</button></div>
+      <div class="card soc" style="--c:#d93025"><div class="ib"><i data-i="play" data-z="26"></i></div><h4>Subscribe on YouTube</h4><p>Annual function videos, cultural events and highlights.</p><small>Demo School Bargarh</small><button class="btn" data-demo="This button will open the school's YouTube channel.">Watch videos</button></div>
+      <div class="card soc" style="--c:#1877f2"><div class="ib"><i data-i="fb" data-z="26"></i></div><h4>Connect on Facebook</h4><p>Official announcements, notices and event photos.</p><small>facebook.com/demoschool</small><button class="btn" data-demo="This button will open the school's Facebook page.">Visit Facebook page</button></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="card visit">
+      <div><h3>Visit &amp; physical address</h3>
+        <div class="vi"><i data-i="pin"></i><div><b>Full address</b><span>Demo School, School Road, Ward No. 00, Bargarh, Odisha – 768028</span></div></div>
+        <div class="vi"><i data-i="clock"></i><div><b>Working hours</b><span>Monday to Saturday: 8:00 AM – 1:30 PM (Sunday closed)</span></div></div>
+        <div class="vi"><i data-i="mail"></i><div><b>Email</b><span>info@demoschool.in</span></div></div>
+      </div>
+      <div class="map" data-map></div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="ft">
+    <div><div class="fb"><span class="logo lt">DEMO<br>LOGO</span><b>Demo School, Bargarh</b></div>
+      <p class="fl"><i data-i="pin" data-z="18"></i>School Road, Bargarh, Odisha – 768028</p>
+      <p class="fl"><i data-i="phone" data-z="18"></i>+91 98765 43210</p>
+      <p class="fl"><i data-i="mail" data-z="18"></i>info@demoschool.in</p></div>
+    <div><h4>Quick links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Admissions</h4><ul><li><a href="#contact" data-to="admission">Apply now</a></li><li><a href="#contact" data-to="admission">Admission enquiry</a></li><li><a href="#about">Facilities</a></li></ul></div>
+    <div><h4>Follow us on</h4><div class="sic"><a href="#" data-demo="Facebook link placeholder" aria-label="Facebook"><i data-i="fb" data-z="18"></i></a><a href="#" data-demo="Instagram link placeholder" aria-label="Instagram"><i data-i="cam" data-z="18"></i></a><a href="#" data-demo="YouTube link placeholder" aria-label="YouTube"><i data-i="play" data-z="18"></i></a></div></div>
+  </div>
+  <div class="copy">© 2026 Demo School, Bargarh. All rights reserved. · Demo website</div>
+</div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><div class="lbin">
+  <div class="ph" id="lbimg"></div>
+  <div class="lbcap"><b id="lbt"></b><span id="lbm"></span></div>
+  <button class="lbb lbx" id="lbx" aria-label="Close"><i data-i="x"></i></button>
+  <button class="lbb lbp" id="lbp" aria-label="Previous photo"><i data-i="chl"></i></button>
+  <button class="lbb lbn" id="lbn" aria-label="Next photo"><i data-i="chr"></i></button>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+/* ---------- icons ---------- */
+const IC={menu:'M4 7h16M4 12h16M4 17h16',x:'M6 6l12 12M18 6L6 18',arrow:'M5 12h14M13 6l6 6-6 6',chl:'M15 5l-7 7 7 7',chr:'M9 5l7 7-7 7',
+cap:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+bld:'M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M9 11h.01M15 11h.01',trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4',
+medal:'M8 3l2 6M16 3l-2 6M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 13v4',target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',
+star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',phone:'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2',
+mail:'M3 6h18v12H3zM3 7l9 6 9-6',pin:'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+cam:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',
+play:'M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM10 9l5 3-5 3z',fb:'M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3V3z',
+eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',flag:'M5 21V4M5 4h11l-2 4 2 4H5',book:'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',
+shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 7',check:'M5 12l5 5L20 7',
+img:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',up:'M12 20V9M7 14l5-5 5 5M5 4h14',quote:'M10 7H6a2 2 0 0 0-2 2v4h5v5H4M20 7h-4a2 2 0 0 0-2 2v4h5v5h-5'};
+const ic=(n,z=20)=>`<svg class="ic" width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const fillIcons=r=>r.querySelectorAll('i[data-i]').forEach(e=>e.outerHTML=ic(e.dataset.i,+e.dataset.z||20));
+
+/* ---------- illustration kit ---------- */
+const SK=['#f1c7a0','#d9a57b','#c48a63','#e8b892','#b77b55'],HR=['#1e1410','#2b1b12','#3a2416'],U={sh:'#d6e6f7',bt:'#1d3561'};
+const BK=['#c0392b','#2e86c1','#27ae60','#f39c12','#8e44ad','#16a085','#d35400','#34495e','#e84393'];
+function P(x,y,s,o={}){const sk=o.sk||SK[0],sh=o.sh||U.sh,bt=o.bt||U.bt,hr=o.hr||HR[0],g=o.g;let b='';
+ if(o.bag)b+=`<rect x="-15" y="-80" width="30" height="26" rx="5" fill="${o.bag}"/>`;
+ if(g)b+=`<rect x="-7" y="-31" width="5" height="26" fill="${sk}"/><rect x="2" y="-31" width="5" height="26" fill="${sk}"/><rect x="-7.5" y="-14" width="6" height="10" fill="#fff"/><rect x="1.5" y="-14" width="6" height="10" fill="#fff"/><path d="M-12 -54H12L16 -29H-16Z" fill="${bt}"/>`;
+ else b+=`<rect x="-10" y="-54" width="9" height="50" rx="2" fill="${bt}"/><rect x="1" y="-54" width="9" height="50" rx="2" fill="${bt}"/>`;
+ b+=`<ellipse cx="-6" cy="-2" rx="6" ry="3" fill="#111"/><ellipse cx="6" cy="-2" rx="6" ry="3" fill="#111"/>`;
+ b+=`<rect x="-18" y="-78" width="6" height="27" rx="3" fill="${sk}"/><rect x="12" y="-78" width="6" height="27" rx="3" fill="${sk}"/><rect x="-18" y="-81" width="7" height="13" rx="2" fill="${sh}"/><rect x="11" y="-81" width="7" height="13" rx="2" fill="${sh}"/>`;
+ b+=`<rect x="-13" y="-83" width="26" height="33" rx="5" fill="${sh}"/>`;
+ if(o.tie!==false)b+=`<path d="M-2 -82H2L3 -63L0 -59L-3 -63Z" fill="${o.tc||'#1d3561'}"/>`;
+ if(o.sash)b+=`<path d="M-13 -82L13 -54" stroke="${o.sash}" stroke-width="5"/>`;
+ b+=`<rect x="-3" y="-88" width="6" height="6" fill="${sk}"/><circle cx="0" cy="-96" r="10" fill="${sk}"/>`;
+ b+=g?`<path d="M-11 -96a11 11 0 0 1 22 0v15h-4v-13h-14v13h-4Z" fill="${hr}"/>`:`<path d="M-10.5 -96a10.5 10.5 0 0 1 21 0c-4 -4.5 -16 -4.5 -21 0Z" fill="${hr}"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`}
+const kid=(x,y,s,i,g,o={})=>P(x,y,s,{sk:SK[i%5],hr:HR[i%3],g,...U,...o});
+const back=(x,y,s,i)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="26" rx="20" ry="15" fill="${U.sh}"/><circle cx="0" cy="6" r="11" fill="${HR[i%3]}"/></g>`;
+function tree(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-32" width="8" height="32" fill="#6b4a2e"/><circle cx="0" cy="-50" r="24" fill="#3f8a3a"/><circle cx="-16" cy="-38" r="16" fill="#4b9a40"/><circle cx="16" cy="-40" r="17" fill="#357a33"/><circle cx="4" cy="-64" r="14" fill="#55a646"/></g>`}
+function gar(x1,y1,x2,y2,sag,cols){let s='';const n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/7));for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t+sag*4*t*(1-t);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${cols[i%cols.length]}"/>`}return s}
+const MG=['#f39c12','#f7c531','#e67e22'];
+const txt=(x,y,t,sz,c,w=700)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Poppins,sans-serif" font-size="${sz}" font-weight="${w}" fill="${c}">${t}</text>`;
+
+function bld(){let s=`<rect x="-200" y="-200" width="1200" height="650" fill="url(#gSky)"/><circle cx="690" cy="70" r="38" fill="#fff6d6" opacity=".85"/>`;
+ for(let x=-200;x<1020;x+=44)s+=`<circle cx="${x}" cy="${300-(((x%23)+23)*7%23)}" r="${30+(((x%3)+3)%3)*6}" fill="#5c9a55" opacity=".55"/>`;
+ s+=`<rect x="50" y="160" width="700" height="14" rx="2" fill="#d6c4a0"/><rect x="60" y="172" width="680" height="158" fill="#f0e4c8"/>`;
+ for(const y of [224,277])s+=`<rect x="60" y="${y}" width="680" height="6" fill="#dccaa6"/>`;
+ for(const y of [184,237,290])for(let x=78;x<720;x+=42){if(x>300&&x<480)continue;s+=`<rect x="${x}" y="${y}" width="24" height="30" rx="2" fill="#5d7fa3" stroke="#fff" stroke-width="2"/><path d="M${x+12} ${y}V${y+30}" stroke="#fff" stroke-width="1.5"/>`}
+ s+=`<rect x="322" y="82" width="156" height="14" fill="#9a4426"/><rect x="330" y="94" width="140" height="236" fill="#b8572f"/>`+txt(400,92,'DEMO SCHOOL',11,'#fff')+`<rect x="350" y="108" width="100" height="160" fill="url(#gGlass)"/>`;
+ for(let i=1;i<4;i++)s+=`<path d="M${350+i*25} 108V268M350 ${108+i*40}H450" stroke="#e9f3fb" stroke-width="2"/>`;
+ s+=`<rect x="336" y="274" width="128" height="10" fill="#efe3c6"/><rect x="372" y="284" width="56" height="46" fill="#3d2b22"/><rect x="398" y="284" width="4" height="46" fill="#6c5444"/>`;
+ s+=`<rect x="-200" y="326" width="1200" height="200" fill="url(#gLawn)"/><rect x="60" y="316" width="262" height="16" rx="8" fill="#2f6b2c"/><rect x="478" y="316" width="262" height="16" rx="8" fill="#2f6b2c"/><path d="M368 330H432L610 450H190Z" fill="#dccdab"/>`;
+ return s+tree(28,338,1.3)+tree(772,338,1.4)+tree(150,350,.9)+tree(650,352,.95)}
+function hero(){return `<g transform="translate(80 96) scale(.8)">${bld()}</g>`+tree(-10,372,1.3)+tree(810,372,1.4)+kid(330,382,.5,1,true)+kid(476,378,.55,2)+kid(292,404,1,0,false,{bag:'#c0392b'})+kid(352,414,1.06,1,true)+kid(420,406,1.02,2,false,{bag:'#2e86c1'})+kid(486,418,1.1,3,true)+kid(552,408,1.04,4)+kid(232,418,1.08,2,true)}
+function stage(o){let s=`<rect width="400" height="260" fill="url(#gStage)"/><path d="M80 14L36 190H140Z" fill="url(#gBeam)"/><path d="M320 14L260 190H364Z" fill="url(#gBeam)"/><path d="M200 14L150 190H250Z" fill="url(#gBeam)"/>`;
+ s+=`<rect x="115" y="46" width="170" height="34" rx="4" fill="#f5c542"/>`+txt(200,69,o.b,15,'#6a1520')+gar(115,46,285,46,10,MG);
+ s+=`<path d="M0 0H74C60 70 64 140 78 192H0Z" fill="#b0122c"/><path d="M400 0H326C340 70 336 140 322 192H400Z" fill="#b0122c"/>`;
+ let v='M0 0H400V24';for(let x=400;x>0;x-=25)v+=`Q${x-12.5} 38 ${x-25} 24`;s+=`<path d="${v}V0Z" fill="#8e0f25"/>`;
+ for(let x=40;x<400;x+=40)s+=`<circle cx="${x}" cy="7" r="4.5" fill="#ffe9a8"/>`;
+ s+=`<rect y="190" width="400" height="22" fill="#8b1a2b"/><rect y="210" width="400" height="6" fill="#4d0c17"/>`;
+ o.d.forEach((d,i)=>{s+=P(d[0],206,d[4]||.72,{sh:d[1],bt:d[2],g:d[3],tie:!!d[5],sk:SK[i%5],hr:HR[i%3],sash:d[6]})});
+ if(o.mic)for(const x of o.mic)s+=`<path d="M${x} 206V150" stroke="#222" stroke-width="2"/><ellipse cx="${x}" cy="148" rx="3" ry="5" fill="#333"/>`;
+ s+=`<rect y="216" width="400" height="44" fill="#140a16"/>`;
+ for(let r=0;r<2;r++)for(let x=10;x<410;x+=26)s+=`<ellipse cx="${x+r*13}" cy="${236+r*16}" rx="10" ry="12" fill="${r?'#2e2030':'#231726'}"/>`;
+ return s}
+const dance=()=>stage({b:'ANNUAL DAY',d:[[95,'#e91e63','#ffc107',1],[155,'#ff9800','#e91e63',1],[200,'#4caf50','#ffeb3b',1],[245,'#ff9800','#e91e63',1],[305,'#e91e63','#ffc107',1]]});
+const choir=()=>stage({b:'WELCOME',mic:[130,200,270],d:[[100,'#fff','#1d3561',0,.66,1],[145,'#fff','#1d3561',1,.66,1],[185,'#fff','#1d3561',1,.66,1],[225,'#fff','#1d3561',0,.66,1],[260,'#fff','#1d3561',1,.66,1],[300,'#fff','#1d3561',0,.66,1]]});
+const odissi=()=>stage({b:'CULTURAL NIGHT',d:[[120,'#c2185b','#ffb300',1,.78,0,'#ffd54f'],[200,'#c2185b','#ffb300',1,.8,0,'#ffd54f'],[280,'#c2185b','#ffb300',1,.78,0,'#ffd54f']]});
+function awards(){let s=`<rect width="400" height="260" fill="#f4ead7"/><rect x="40" y="18" width="320" height="110" rx="6" fill="#14386b"/>`+txt(200,60,'PRIZE DISTRIBUTION',18,'#f5c542')+txt(200,86,'Annual Day 2025–26',12,'#fff',500)+gar(40,18,360,18,14,MG);
+ s+=`<rect y="200" width="400" height="60" fill="#8b1a2b"/><rect x="0" y="150" width="60" height="50" fill="#fff"/><rect x="0" y="146" width="62" height="8" fill="#f39c12"/>`;
+ s+=P(90,222,.92,{g:1,sh:'#e65a8a',bt:'#e65a8a',tie:false,sk:SK[1],hr:HR[0]})+P(160,224,.98,{sh:'#efe2c2',bt:'#efe2c2',tie:false,sk:SK[2],hr:'#555'})+kid(232,226,.8,3,true)+P(320,222,.92,{g:1,sh:'#2e8b7a',bt:'#2e8b7a',tie:false,sk:SK[3]});
+ s+=`<g transform="translate(196 140)"><path d="M-10 0h20v7a10 10 0 0 1-20 0z" fill="#f2c230"/><rect x="-2" y="16" width="4" height="8" fill="#d4a017"/><rect x="-8" y="24" width="16" height="5" fill="#d4a017"/></g>`;
+ return s}
+function festival(o){let s=`<rect width="400" height="260" fill="url(#gWarm)"/>`+gar(0,6,200,6,26,MG)+gar(200,6,400,6,26,MG);
+ for(const x of [20,60,340,380])s+=gar(x,0,x,120,0,MG);
+ s+=`<path d="M110 200V92Q200 22 290 92V200Z" fill="#f3c24b"/><path d="M128 200V98Q200 44 272 98V200Z" fill="${o.in}"/>`;
+ for(let a=-60;a<=60;a+=30)s+=`<ellipse cx="200" cy="110" rx="8" ry="22" fill="#f48fb1" transform="rotate(${a} 200 132)"/>`;
+ s+=`<circle cx="200" cy="132" r="8" fill="#f7c531"/><rect x="146" y="150" width="108" height="16" fill="#d8a23a"/>`;
+ for(const x of [162,186,214,238])s+=`<ellipse cx="${x}" cy="149" rx="7" ry="3.5" fill="#b5651d"/><path d="M${x} 146q-3 -6 0 -11q3 5 0 11z" fill="#ffd54a"/>`;
+ s+=`<rect y="200" width="400" height="60" fill="#5c1220"/><ellipse cx="200" cy="232" rx="80" ry="16" fill="#f39c12"/><ellipse cx="200" cy="232" rx="58" ry="11" fill="#fff"/><ellipse cx="200" cy="232" rx="36" ry="7" fill="#e91e63"/>`;
+ s+=P(52,252,.82,{g:1,sh:'#e91e63',bt:'#ffc107',tie:false,sk:SK[0]})+P(96,254,.86,{sh:'#ff9800',bt:'#fff',tie:false,sk:SK[2]})+P(306,252,.82,{g:1,sh:'#9c27b0',bt:'#4caf50',tie:false,sk:SK[3]})+P(350,254,.84,{sh:'#fff59d',bt:'#fff',tie:false,sk:SK[1]});
+ return s}
+function flagS(){let s=`<rect width="400" height="260" fill="url(#gSky)"/><rect x="0" y="100" width="400" height="70" fill="#efe3c8"/>`;
+ for(let x=14;x<400;x+=34)s+=`<rect x="${x}" y="112" width="18" height="22" fill="#5d7fa3"/><rect x="${x}" y="142" width="18" height="20" fill="#5d7fa3"/>`;
+ s+=`<rect y="165" width="400" height="95" fill="#8cc06f"/><rect x="197" y="24" width="5" height="160" fill="#d9dde3"/><rect x="183" y="180" width="33" height="8" fill="#b9aa8e"/><rect x="176" y="186" width="47" height="8" fill="#a89a7f"/>`;
+ s+=`<g transform="translate(202 28)"><rect width="66" height="14" fill="#ff9933"/><rect y="14" width="66" height="14" fill="#fff"/><rect y="28" width="66" height="14" fill="#138808"/><circle cx="33" cy="21" r="5.5" fill="none" stroke="#000080" stroke-width="1.4"/></g>`;
+ s+=P(228,192,.62,{sh:'#f2e6c9',bt:'#fff',tie:false,sk:SK[2],hr:'#555'});
+ let i=0;for(let x=26;x<390;x+=27){if(x>160&&x<240)continue;s+=kid(x,218,.5,i++,i%2,{sh:'#fff'})}
+ i=0;for(let x=14;x<400;x+=30)s+=kid(x,254,.6,i+=2,i%3==0,{sh:'#fff'});
+ return s}
+function march(){let s=`<rect width="400" height="260" fill="url(#gSky)"/>`+tree(30,120,.8)+tree(370,118,.9)+`<rect y="110" width="400" height="150" fill="#86bd67"/><path d="M0 160H400M0 215H400" stroke="#fff" stroke-width="3" opacity=".6"/>`;
+ s+=`<rect x="52" y="76" width="3" height="94" fill="#ccc"/><g transform="translate(55 78)"><rect width="34" height="8" fill="#ff9933"/><rect y="8" width="34" height="8" fill="#fff"/><rect y="16" width="34" height="8" fill="#138808"/></g>`+P(46,176,.62,{sh:'#fff',bt:'#1d3561',sk:SK[2],sash:'#f39c12'});
+ for(let r=0;r<4;r++){const sc=.46+r*.07,y=150+r*28;for(let c=0;c<6;c++)s+=kid(100+r*8+c*48*sc/.5,y,sc,r+c,(r+c)%2,{sh:'#fff'})}
+ return s}
+function sports(){let s=`<rect width="400" height="260" fill="url(#gSky)"/><rect y="50" width="400" height="72" fill="#cfd6df"/><rect y="44" width="400" height="8" fill="#14386b"/>`;
+ for(let r=0;r<3;r++)for(let x=8;x<400;x+=16)s+=`<circle cx="${x+r*5}" cy="${66+r*18}" r="6" fill="${BK[(x/16+r)%BK.length|0]}"/>`;
+ s+=`<rect y="122" width="400" height="138" fill="#c75a3e"/>`;for(let y=140;y<260;y+=24)s+=`<path d="M0 ${y}H400" stroke="#fff" stroke-width="2" opacity=".85"/>`;
+ s+=`<path d="M360 122V260" stroke="#fff" stroke-width="5"/>`;
+ [[110,160,.55,0],[200,186,.62,1],[150,212,.7,2],[260,236,.78,3],[90,258,.86,4]].forEach(([x,y,sc,i])=>s+=kid(x,y,sc,i,i%2,{sh:BK[i+2],bt:'#14386b',tie:false}));
+ return s}
+function science(){let s=`<rect width="400" height="260" fill="#eef1f5"/><rect y="200" width="400" height="60" fill="#cdb89a"/><rect x="125" y="14" width="150" height="26" rx="4" fill="#14386b"/>`+txt(200,32,'SCIENCE EXHIBITION',11,'#fff');
+ s+=`<rect x="24" y="48" width="78" height="56" fill="#fff" stroke="#c9d3e0" stroke-width="2"/><path d="M36 94V80M50 94V68M64 94V74M78 94V60M92 94V70" stroke="#2e86c1" stroke-width="7"/><rect x="298" y="48" width="78" height="56" fill="#fff" stroke="#c9d3e0" stroke-width="2"/><circle cx="337" cy="76" r="9" fill="#f7c531"/><ellipse cx="337" cy="76" rx="28" ry="10" fill="none" stroke="#8e44ad" stroke-width="1.5"/><circle cx="363" cy="80" r="4" fill="#2e86c1"/>`;
+ s+=kid(70,214,.72,0,false)+kid(150,214,.74,1,true)+kid(252,214,.72,2,false)+kid(332,214,.74,3,true);
+ s+=`<rect x="24" y="168" width="168" height="12" fill="#8b5a36"/><rect x="30" y="180" width="156" height="40" fill="#a46c43"/><rect x="208" y="168" width="168" height="12" fill="#8b5a36"/><rect x="214" y="180" width="156" height="40" fill="#a46c43"/>`;
+ s+=`<path d="M52 168L76 132L100 168Z" fill="#7a4a2a"/><path d="M71 140L76 132L81 140Z" fill="#e8452c"/><circle cx="150" cy="150" r="16" fill="#3d86c6"/><path d="M139 146q6 -7 12 0t9 6" fill="#5fae4f"/><rect x="148" y="166" width="4" height="3" fill="#555"/>`;
+ s+=`<g transform="translate(250 140) skewX(-12)"><rect width="44" height="24" fill="#25466e"/><path d="M11 0V24M22 0V24M33 0V24M0 12H44" stroke="#7fb3d5" stroke-width="1.2"/></g><rect x="320" y="138" width="30" height="30" rx="5" fill="#9aa6b5"/><circle cx="329" cy="150" r="3.5" fill="#fff"/><circle cx="341" cy="150" r="3.5" fill="#fff"/><path d="M335 130V138" stroke="#555" stroke-width="2"/><circle cx="335" cy="129" r="3" fill="#e74c3c"/>`;
+ return s}
+function group(){let s=`<rect width="400" height="260" fill="url(#gSky)"/><rect x="0" y="40" width="400" height="140" fill="#f0e4c8"/>`;
+ for(let x=14;x<400;x+=34)for(const y of [54,100])s+=`<rect x="${x}" y="${y}" width="18" height="26" fill="#5d7fa3"/>`;
+ s+=`<rect y="160" width="400" height="22" fill="#cbbfa8"/><rect y="182" width="400" height="22" fill="#bdb09a"/><rect y="204" width="400" height="56" fill="#c9b99c"/>`;
+ for(let x=24;x<390;x+=30)s+=kid(x,172,.52,x/30|0,(x/30|0)%2);
+ for(let x=14;x<400;x+=32)s+=kid(x,200,.58,(x/32|0)+1,(x/32|0)%2==0);
+ [40,90,140,260,310,360].forEach((x,i)=>s+=kid(x,236,.66,i+2,i%2));
+ s+=P(200,240,.74,{sh:'#14386b',bt:'#14386b',tie:false,sk:SK[1],g:1});
+ s+=`<g transform="translate(200 214) scale(1.5)"><path d="M-10 -14h20v7a10 10 0 0 1-20 0z" fill="#f2c230"/><path d="M-10 -12h-5a5 5 0 0 0 6 6M10 -12h5a5 5 0 0 1-6 6" stroke="#f2c230" stroke-width="2" fill="none"/><rect x="-2" y="2" width="4" height="7" fill="#d4a017"/><rect x="-8" y="9" width="16" height="5" fill="#d4a017"/></g>`;
+ return s}
+function meeting(){let s=`<rect width="400" height="260" fill="#f4efe6"/><rect y="200" width="400" height="60" fill="#d9c7a5"/><rect x="36" y="26" width="200" height="90" fill="#2f5d46" stroke="#8b5a36" stroke-width="6"/>`+txt(136,66,'Parent–Teacher',15,'#eef5ef',500)+txt(136,90,'Meet 2026',15,'#eef5ef',500)+`<rect x="280" y="34" width="90" height="72" fill="#a9d4ef" stroke="#fff" stroke-width="5"/>`;
+ s+=P(100,232,.96,{g:1,sh:'#7b5ea7',bt:'#7b5ea7',tie:false,sk:SK[1]})+P(190,234,1,{sh:'#5d8fc9',bt:'#3a3a48',tie:false,sk:SK[2]})+P(250,234,.95,{g:1,sh:'#e0794a',bt:'#e0794a',tie:false,sk:SK[3]})+kid(300,236,.7,4,false);
+ s+=`<rect x="50" y="186" width="300" height="12" fill="#8b5a36"/><rect x="62" y="198" width="10" height="62" fill="#6e4528"/><rect x="328" y="198" width="10" height="62" fill="#6e4528"/><rect x="120" y="180" width="30" height="7" fill="#fff"/><rect x="210" y="181" width="26" height="6" fill="#fff"/>`;
+ return s}
+function classroom(){let s=`<rect width="400" height="260" fill="#f3ede2"/><rect y="200" width="400" height="60" fill="#c9b08a"/><rect x="110" y="24" width="180" height="84" fill="#2f5d46" stroke="#8b5a36" stroke-width="6"/><path d="M130 48h60M130 64h90M130 80h40" stroke="#e8f0ea" stroke-width="3" stroke-linecap="round"/><rect x="310" y="30" width="70" height="70" fill="#a9d4ef" stroke="#fff" stroke-width="5"/><rect x="20" y="30" width="70" height="70" fill="#a9d4ef" stroke="#fff" stroke-width="5"/>`;
+ s+=P(320,180,.72,{g:1,sh:'#7b5ea7',bt:'#7b5ea7',tie:false,sk:SK[1]});
+ for(let r=0;r<3;r++){const y=118+r*40,sc=.8+r*.18;for(let c=0;c<4;c++){const x=55+c*95+(r%2)*14;s+=back(x,y,sc,r+c)+`<rect x="${x-34*sc}" y="${y+36*sc}" width="${68*sc}" height="${9*sc}" fill="#8b5a36"/>`}}
+ return s}
+function lab(){let s=`<rect width="400" height="260" fill="#e9eef5"/><rect y="190" width="400" height="70" fill="#b9c3cf"/>`;
+ for(let r=0;r<2;r++){const y=70+r*80,sc=1+r*.25;for(let c=0;c<5;c++){const x=40+c*80+r*10;s+=`<rect x="${x-22*sc}" y="${y}" width="${44*sc}" height="${30*sc}" rx="3" fill="#24303f"/><rect x="${x-19*sc}" y="${y+3*sc}" width="${38*sc}" height="${22*sc}" fill="${['#5ab0e8','#7fd1b9','#9fa8ff'][c%3]}"/><rect x="${x-3}" y="${y+30*sc}" width="6" height="${8*sc}" fill="#24303f"/>`}
+  s+=`<rect x="0" y="${y+38*sc}" width="400" height="${8*sc}" fill="#8b5a36"/>`;for(let c=0;c<5;c++)s+=back(40+c*80+r*10,y+44*sc,sc*.9,c+r)}
+ return s}
+function library(){let s=`<rect width="400" height="260" fill="#efe6d6"/>`;
+ for(let k=0;k<3;k++){const x=20+k*130;s+=`<rect x="${x}" y="16" width="115" height="176" fill="#7a4b2a"/>`;for(let h=0;h<4;h++){const y=24+h*41;s+=`<rect x="${x+6}" y="${y}" width="103" height="35" fill="#5a3418"/>`;let bx=x+8,j=0;while(true){const w=5+((k*7+h*3+j)%4)*2;if(bx+w>x+107)break;const o=(j*5)%7;s+=`<rect x="${bx}" y="${y+4+o}" width="${w}" height="${31-o}" fill="${BK[(k+h+j)%BK.length]}"/>`;bx+=w+1;j++}}}
+ s+=`<rect y="192" width="400" height="68" fill="#c4a37a"/>`+kid(150,246,.72,1,true)+kid(250,246,.72,2,false);
+ s+=`<rect x="80" y="204" width="240" height="12" fill="#8b5a36"/><rect x="95" y="216" width="8" height="44" fill="#6e4528"/><rect x="297" y="216" width="8" height="44" fill="#6e4528"/><path d="M134 204l16 -5 16 5M234 204l16 -5 16 5" stroke="#fff" stroke-width="4" fill="none"/>`;
+ return s}
+function ground(){let s=`<rect width="400" height="260" fill="url(#gSky)"/>`;for(let x=0;x<420;x+=40)s+=`<circle cx="${x}" cy="${130-(x%3)*6}" r="${26+(x%4)*3}" fill="#4f8f45"/>`;
+ s+=`<rect y="130" width="400" height="130" fill="#6fb04f"/>`;for(let x=0;x<400;x+=80)s+=`<rect x="${x}" y="130" width="40" height="130" fill="#79b95a"/>`;
+ s+=`<path d="M200 130V260" stroke="#fff" stroke-width="3" opacity=".8"/><ellipse cx="200" cy="190" rx="50" ry="22" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M24 182V140H84V182" stroke="#fff" stroke-width="4" fill="none"/>`;
+ [[120,200,.6,0],[170,232,.72,1],[260,214,.66,2],[320,246,.78,3],[70,240,.74,4]].forEach(([x,y,sc,i])=>s+=kid(x,y,sc,i,i%2,{sh:i%2?'#f39c12':'#fff',bt:'#14386b',tie:false}));
+ return s+`<circle cx="218" cy="226" r="7" fill="#fff" stroke="#333" stroke-width="1.5"/>`}
+const SC={hero:[800,450,hero],bld:[800,450,bld],stage:[400,260,dance],dance,choir,odissi,awards,festival:[400,260,()=>festival({in:'#7b1a2c'})],ganesh:[400,260,()=>festival({in:'#1f5e3a'})],flag:[400,260,flagS],march,sports,science,group,meeting,classroom,lab,library,ground};
+for(const k in SC)if(typeof SC[k]==='function')SC[k]=[400,260,SC[k]];
+const scene=k=>{const[w,h,f]=SC[k];return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMid${k==='hero'?'YMax':'YMid'} slice" aria-hidden="true">${f()}</svg>`};
+
+function AV(o){const sk=o.sk,hr=o.hr||HR[0];let s=`<rect width="120" height="120" fill="url(#gAv)"/><rect x="0" y="26" width="120" height="44" fill="#efe4c9" opacity=".75"/>`;
+ for(const x of [8,32,76,100])s+=`<rect x="${x}" y="36" width="12" height="18" fill="#9fb6cf" opacity=".8"/>`;
+ if(o.g)s+=`<path d="M36 62C32 32 48 26 60 26C74 26 90 34 85 62C86 80 88 92 92 104H28C32 92 35 80 36 62Z" fill="${hr}"/>`;
+ s+=`<path d="M8 120C10 98 32 89 60 87C88 89 110 98 112 120Z" fill="${o.suit?'#2b3445':U.sh}"/><rect x="52" y="70" width="16" height="20" fill="${sk}"/>`;
+ s+=o.suit?`<path d="M48 88L60 112L72 88Z" fill="#fff"/><path d="M57 92H63L64 108L60 113L56 108Z" fill="#8a1c2b"/>`:`<path d="M47 88L60 100L73 88L68 86L60 93L52 86Z" fill="#fff"/><path d="M57 95H63L65 114L60 120L55 114Z" fill="#1d3561"/>`;
+ s+=`<ellipse cx="60" cy="56" rx="20" ry="23" fill="${sk}"/><ellipse cx="40" cy="58" rx="3.5" ry="5" fill="${sk}"/><ellipse cx="80" cy="58" rx="3.5" ry="5" fill="${sk}"/>`;
+ s+=o.g?`<path d="M39 56C38 36 50 30 61 30C73 30 83 38 81 56C76 44 66 40 60 40C52 40 44 46 39 56Z" fill="${hr}"/>`:`<path d="M39 52C37 34 49 28 61 28C74 28 84 36 81 52C77 42 70 39 60 39C50 39 44 42 39 52Z" fill="${hr}"/>`;
+ s+=`<circle cx="52" cy="58" r="2.2" fill="#2a1a12"/><circle cx="68" cy="58" r="2.2" fill="#2a1a12"/><path d="M53 68Q60 74 67 68" stroke="#8a4a32" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ if(o.gl)s+=`<g fill="none" stroke="#333" stroke-width="1.6"><circle cx="52" cy="58" r="6"/><circle cx="68" cy="58" r="6"/><path d="M58 58H62"/></g>`;
+ if(o.tr)s+=`<g transform="translate(26 100)"><path d="M-11 -12h22v7a11 11 0 0 1-22 0z" fill="#f2c230"/><path d="M-11 -10h-5a5 5 0 0 0 6 6M11 -10h5a5 5 0 0 1-6 6" stroke="#f2c230" stroke-width="2" fill="none"/><rect x="-2" y="5" width="4" height="7" fill="#d4a017"/><rect x="-8" y="12" width="16" height="6" fill="#d4a017"/></g>`;
+ return `<svg viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`}
+
+function MAP(){let s=`<rect width="800" height="320" fill="#eaf0e4"/>`;
+ for(let i=0;i<26;i++){const x=(i*137)%780,y=(i*89)%300;s+=`<rect x="${x}" y="${y}" width="${40+(i%4)*14}" height="${26+(i%3)*10}" rx="3" fill="#dde6d3"/>`}
+ s+=`<path d="M640 -10C600 80 690 150 650 230S620 330 640 340" stroke="#a9d0ec" stroke-width="28" fill="none"/>`;
+ const roads=['M-10 170C200 150 420 190 820 160','M300 -10C320 100 330 220 300 340','M-10 40C200 90 400 120 820 60','M520 -10L470 340','M100 340L380 170'];
+ for(const d of roads)s+=`<path d="${d}" stroke="#c9cfd6" stroke-width="16" fill="none"/><path d="${d}" stroke="#fff" stroke-width="11" fill="none"/>`;
+ s+=`<path d="M-10 270C220 240 500 300 820 250" stroke="#f3c96b" stroke-width="12" fill="none"/>`;
+ s+=txt(330,128,'Bargarh',20,'#5b6470',600)+txt(720,150,'Main Road',12,'#7a838f',500)+txt(150,30,'Bus Stand',12,'#7a838f',500)+txt(700,300,'NH',12,'#a07a1a',600);
+ s+=`<g transform="translate(540 150)"><ellipse cx="0" cy="4" rx="12" ry="4" fill="#000" opacity=".2"/><path d="M0 0C-16 -18 -18 -26 -18 -32A18 18 0 0 1 18 -32C18 -26 16 -18 0 0Z" fill="#e53935"/><circle cx="0" cy="-32" r="7" fill="#fff"/></g>`+txt(540,90,'Demo School',13,'#c62828',700);
+ return `<svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg><div class="mapc"><b>Demo School, Bargarh</b>School Road, Bargarh, Odisha – 768028<br><a href="https://www.google.com/maps/search/?api=1&query=Bargarh%2C%20Odisha" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>`}
+
+/* ---------- data ---------- */
+const TOP=[['Rahul Sahu','97.8%'],['Priya Behera','97.4%'],['Aman Das','97.0%'],['Sneha Pradhan','96.8%'],['Rohit Meher','96.4%'],['Ishita Bag','96.0%'],['Karan Nayak','95.6%'],['Pooja Sahu','95.2%'],['Arjun Patel','94.8%'],['Riya Mishra','94.4%']];
+const GIRL=[0,1,0,1,0,1,0,1,0,1];
+const CATS=[['all','All photos'],['af','Annual Function 2025–26'],['fe','Festivals & Pujas'],['nd','Independence & Republic Day'],['sp','Sports Day'],['ac','Science & Academic'],['cm','Parent & Community']];
+const GAL=[
+ {t:'Annual Function group dance (Class VIII–X)',c:'af',g:'Annual Function & Cultural Night',d:'Feb 2026',n:30,s:'dance'},
+ {t:'Annual Day merit awards distribution',c:'af',g:'Annual Function & Cultural Night',d:'Feb 2026',n:43,s:'awards'},
+ {t:'Inaugural song & musical performance',c:'af',g:'Annual Function & Cultural Night',d:'Feb 2026',n:33,s:'choir'},
+ {t:'Saraswati Puja celebrations & pushpanjali',c:'fe',g:'Festivals & Pujas',d:'Feb 2026',n:20,s:'festival'},
+ {t:'Ganesh Chaturthi celebrations on campus',c:'fe',g:'Festivals & Pujas',d:'Sep 2026',n:16,s:'ganesh'},
+ {t:'Odissi dance performance during Nuakhai',c:'fe',g:'Festivals & Pujas',d:'Aug 2026',n:25,s:'odissi'},
+ {t:'Independence Day flag hoisting & march past',c:'nd',g:'National Festivals & Gatherings',d:'Aug 2026',n:22,s:'flag'},
+ {t:'Republic Day cultural programme & parade',c:'nd',g:'National Festivals & Gatherings',d:'Jan 2026',n:35,s:'march'},
+ {t:'Annual Sports Meet opening ceremony',c:'sp',g:'National Festivals & Gatherings',d:'Nov 2026',n:45,s:'sports'},
+ {t:'Annual Science & Art Exhibition',c:'ac',g:'Academic, Science & Community',d:'Nov 2026',n:55,s:'science'},
+ {t:'Annual Parent–Teacher Meet',c:'cm',g:'Academic, Science & Community',d:'Jul 2026',n:20,s:'meeting'},
+ {t:'Inter-school cultural championship winners',c:'ac',g:'Academic, Science & Community',d:'Oct 2026',n:10,s:'group'}];
+const catName=c=>CATS.find(x=>x[0]===c)[1];
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+$('ftName').textContent='Ananya Panda';$('ftPct').textContent='98.6% · Class X topper';
+$('tops').innerHTML=TOP.map((t,i)=>`<div class="card top"><div class="ph" data-av="${i}"></div><div class="nm"><b></b><span></span></div></div>`).join('');
+[...$('tops').children].forEach((el,i)=>{el.querySelector('b').textContent=TOP[i][0];el.querySelector('span').textContent=TOP[i][1]});
+let cat='all',vis=[];
+$('filt').innerHTML=CATS.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
+const card=(it,i)=>`<button type="button" class="card gi" data-gi="${i}"><div class="ph">${scene(it.s)}<span class="cnt">${ic('img',13)} ${it.n}</span></div><div class="bd"><b>${it.t}</b><div class="mt"><span>${it.d}</span><i>${catName(it.c).replace(' 2025–26','')}</i></div></div></button>`;
+function renderGal(){vis=cat==='all'?GAL:GAL.filter(x=>x.c===cat);let h='';
+ if(cat==='all'){const groups=[...new Set(GAL.map(x=>x.g))];for(const g of groups){h+=`<h3 class="gh3">${g}</h3><div class="g3">${vis.map((it,i)=>it.g===g?card(it,i):'').join('')}</div>`}}
+ else h=`<h3 class="gh3">${catName(cat)}</h3><div class="g3">${vis.map(card).join('')}</div>`;
+ $('gal').innerHTML=h;$('featWrap').hidden=!(cat==='all'||cat==='af');
+ const photos=vis.reduce((a,b)=>a+b.n,0);$('gcount').textContent=`Showing ${vis.length} albums · ${photos} photos · updated weekly`;
+ $('filt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat))}
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderGal()});
+renderGal();
+
+document.querySelectorAll('[data-s]').forEach(el=>{el.insertAdjacentHTML('afterbegin',scene(el.dataset.s))});
+document.querySelectorAll('[data-av]').forEach(el=>{const k=el.dataset.av;let o;
+ if(k==='pr')o={sk:SK[2],hr:'#2b2b2b',suit:1,gl:1};else if(k==='top')o={sk:SK[0],hr:HR[0],g:1,tr:1};else{const i=+k;o={sk:SK[(i*2+1)%5],hr:HR[i%3],g:GIRL[i]}}
+ el.innerHTML=AV(o)});
+document.querySelectorAll('[data-map]').forEach(el=>el.innerHTML=MAP());
+fillIcons(document);
+
+/* ---------- lightbox ---------- */
+let li=0,list=GAL;
+function openLb(arr,i){list=arr;li=i;showLb();$('lb').hidden=false;$('lbx').focus()}
+function showLb(){const it=list[li];$('lbimg').innerHTML=scene(it.s);$('lbt').textContent=it.t;$('lbm').textContent=`${it.d} · ${it.n} photos · ${li+1} of ${list.length}`}
+const closeLb=()=>{$('lb').hidden=true};
+$('gal').addEventListener('click',e=>{const b=e.target.closest('[data-gi]');if(b)openLb(vis,+b.dataset.gi)});
+$('featAlbum').addEventListener('click',()=>openLb(GAL.filter(x=>x.c==='af'),0));
+$('lbx').addEventListener('click',closeLb);
+$('lbp').addEventListener('click',()=>{li=(li-1+list.length)%list.length;showLb()});
+$('lbn').addEventListener('click',()=>{li=(li+1)%list.length;showLb()});
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')$('lbp').click();if(e.key==='ArrowRight')$('lbn').click()});
+
+/* ---------- toast & demo buttons ---------- */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-demo]');if(d){e.preventDefault();toast('Demo: '+d.dataset.demo)}});
+
+/* ---------- forms ---------- */
+for(const f of [$('msgForm'),$('admission')])f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+ const ok=f.querySelector('.ok'),nm=f.querySelector('input').value.trim();ok.textContent=`Thank you, ${nm}! Your ${f.id==='admission'?'admission enquiry':'message'} has been noted. (Demo website — forms will be connected to the school's email in the live version.)`;ok.hidden=false;f.reset()});
+
+/* ---------- routing ---------- */
+const PAGES=['home','about','gallery','contact'],nav=$('nav'),menu=$('menu');let pend=null;
+function route(){const h=location.hash.slice(1),p=PAGES.includes(h)?h:'home';
+ document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!=='pg-'+p);
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===p));
+ nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
+ if(pend){const el=$(pend);pend=null;if(el){requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}));return}}
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(!a)return;pend=a.dataset.to;if(location.hash===a.getAttribute('href')){e.preventDefault();route()}});
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+route();
+}
+</script>
+</body>
+</html>
